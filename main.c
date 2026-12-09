@@ -1,6 +1,3 @@
-/* Campus Navigator - shortest walking route between campus buildings (Dijkstra).
-   Build: gcc -std=c99 -Wall -o campus main.c graph.c heap.c */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,11 +5,9 @@
 #include <errno.h>
 #include "graph.h"
 
-#define MAX_BUILDINGS 50        /* sample buildings + room for the user's own */
-#define MAX_DISTANCE 1000000    /* keeps route totals far away from int overflow */
+#define MAX_BUILDINGS 50
+#define MAX_DISTANCE 1000000
 #define LINE_LEN 256
-
-/* ---------- sample campus ---------- */
 
 Node locations[] = {
     {"Main Gate", 0, 9},
@@ -26,7 +21,7 @@ Node locations[] = {
     {"Hostel", 14, 18},
     {"Sports Complex", 62, 18},
     {"Mosque", 44, 15},
-    {"Annex (Closed)", 80, 0}   /* no paths on purpose: shows an unreachable building */
+    {"Annex (Closed)", 80, 0}
 };
 
 Edge paths[] = {
@@ -48,7 +43,6 @@ Edge paths[] = {
     {6, 7, 160}
 };
 
-/* Start a fresh campus and fill it with the sample data. */
 bool loadData(void) {
     if (!initGraph(MAX_BUILDINGS)) {
         return false;
@@ -64,11 +58,6 @@ bool loadData(void) {
         addEdge(paths[i].u, paths[i].v, paths[i].w);
     }
     return true;
-}
-
-/* ---------- reading input ---------- */
-
-/* Read one line into buf (without the newline). Returns false at end of input. */
 bool readLine(const char *prompt, char *buf, int size) {
     printf("%s", prompt);
     fflush(stdout);
@@ -89,7 +78,6 @@ bool readLine(const char *prompt, char *buf, int size) {
     return true;
 }
 
-/* Read a whole number. Keeps asking until the input is valid. Ends the program at end of input. */
 int readInt(const char *prompt) {
     char buf[LINE_LEN];
     while (1) {
@@ -113,7 +101,6 @@ int readInt(const char *prompt) {
     }
 }
 
-/* True if the text has only spaces in it. */
 bool isBlank(const char *s) {
     for (; *s != '\0'; s++) {
         if (*s != ' ' && *s != '\t' && *s != '\r') {
@@ -122,8 +109,6 @@ bool isBlank(const char *s) {
     }
     return true;
 }
-
-/* ---------- menu actions ---------- */
 
 void showMenu(void) {
     printf("\n");
@@ -199,8 +184,6 @@ void doShortest(void) {
 
     findShortestRoute(s, t);
 }
-
-/* ---------- main ---------- */
 
 int main(void) {
     if (!loadData()) {
