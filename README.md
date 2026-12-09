@@ -1,4 +1,4 @@
-# Campus Navigator
+# Campus Route Visualization System
 
 A terminal program that finds the shortest walking route between campus buildings
 using **Dijkstra's algorithm**. It draws the campus as an ASCII map, prints every
