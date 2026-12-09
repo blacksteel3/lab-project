@@ -13,7 +13,6 @@ step Dijkstra takes, and shows the final route with distances.
 | `main.c`  | Sample campus data, the menu, and reading user input |
 | `graph.h` / `graph.c` | The campus graph: buildings, paths, the ASCII map, and Dijkstra |
 | `heap.h` / `heap.c`   | A min-heap (priority queue) used by Dijkstra |
-| `source.cpp` | The original C++ version (not part of the C build) |
 
 ---
 
