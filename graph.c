@@ -10,20 +10,18 @@
 #define NAME_LEN 50
 #define INF INT_MAX
 
-/* ---------- data stored for the campus ---------- */
-
 typedef struct {
     char name[NAME_LEN];
 } IName;
 
 typedef struct {
-    int to;     /* building at the other end of the path */
-    int w;      /* length in metres */
+    int to;
+    int w;
 } Edge2;
 
 typedef struct {
-    int size;           /* how many paths this building has */
-    Edge2 *connected;   /* the paths themselves */
+    int size;
+    Edge2 *connected;
 } Adj;
 
 typedef struct {
@@ -31,20 +29,18 @@ typedef struct {
     int y;
 } Pos;
 
-/* What Dijkstra produces. */
+
 typedef struct {
-    int *dist;          /* shortest known distance from the start */
-    int *parent;        /* previous building on the shortest path (-1 = none) */
-    long long work;     /* how many buildings were settled */
+    int *dist;
+    int *parent;
+    long long work;
 } Result;
 
 static IName *names = NULL;
 static Adj *adj = NULL;
 static Pos *pos = NULL;
-static int names_used = 0;      /* buildings added so far */
-static int N_VERTICES = 0;      /* maximum number of buildings */
-
-/* ---------- small helpers ---------- */
+static int names_used = 0;
+static int N_VERTICES = 0;
 
 static int minInt(int a, int b) {
     return a < b ? a : b;
@@ -70,7 +66,6 @@ static void trimCopy(const char *src, char *dst, int size) {
     dst[len] = '\0';
 }
 
-/* Compare two names ignoring upper/lower case. */
 static bool sameName(const char *a, const char *b) {
     while (*a != '\0' && *b != '\0') {
         if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) {
@@ -82,7 +77,6 @@ static bool sameName(const char *a, const char *b) {
     return *a == *b;
 }
 
-/* True if the text is only digits, like "12". */
 static bool isNumber(const char *s) {
     if (*s == '\0') {
         return false;
@@ -95,7 +89,6 @@ static bool isNumber(const char *s) {
     return true;
 }
 
-/* Length of the path u-v, or -1 if there is none. */
 static int edgeWeight(int u, int v) {
     for (int i = 0; i < adj[u].size; i++) {
         if (adj[u].connected[i].to == v) {
