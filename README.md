@@ -4,9 +4,6 @@ A terminal program that finds the shortest walking route between campus building
 using **Dijkstra's algorithm**. It draws the campus as an ASCII map, prints every
 step Dijkstra takes, and shows the final route with distances.
 
-The project was first written in C++ (`source.cpp`, kept for reference) and has
-been rewritten in plain C.
-
 ---
 
 ## Files
