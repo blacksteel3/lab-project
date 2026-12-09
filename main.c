@@ -58,6 +58,8 @@ bool loadData(void) {
         addEdge(paths[i].u, paths[i].v, paths[i].w);
     }
     return true;
+}
+
 bool readLine(const char *prompt, char *buf, int size) {
     printf("%s", prompt);
     fflush(stdout);
